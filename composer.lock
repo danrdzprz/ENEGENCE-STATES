@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "64bd0b4982680db1bcf929cc8ff1ce50",
+    "content-hash": "f937205d649c48d33bf964800541c9af",
     "packages": [
         {
             "name": "brick/math",
@@ -5998,6 +5998,55 @@
                 }
             ],
             "time": "2026-04-26T05:33:54+00:00"
+        },
+        {
+            "name": "yntech/domain-forge",
+            "version": "v3.1.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/Allmacht/domain-forge.git",
+                "reference": "1883e8eccd5444efa2d11e69c2219b98226f90ef"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/Allmacht/domain-forge/zipball/1883e8eccd5444efa2d11e69c2219b98226f90ef",
+                "reference": "1883e8eccd5444efa2d11e69c2219b98226f90ef",
+                "shasum": ""
+            },
+            "require": {
+                "illuminate/console": "^12.2|^13.0",
+                "illuminate/support": "^12.2|^13.0",
+                "php": "^8.2"
+            },
+            "type": "library",
+            "extra": {
+                "laravel": {
+                    "providers": [
+                        "Yntech\\DomainForge\\Providers\\DomainForgeServiceProvider"
+                    ]
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Yntech\\DomainForge\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Ulises Jacob",
+                    "email": "ulises.jacob.cr@gmail.com"
+                }
+            ],
+            "description": "Hexagonal architecture generator for Laravel. Provides Artisan commands for structuring domains following the principles of DDD and Screaming Architecture.",
+            "support": {
+                "issues": "https://github.com/Allmacht/domain-forge/issues",
+                "source": "https://github.com/Allmacht/domain-forge/tree/v3.1.0"
+            },
+            "time": "2026-03-24T23:45:31+00:00"
         }
     ],
     "packages-dev": [
@@ -9977,5 +10026,5 @@
         "php": "^8.3"
     },
     "platform-dev": {},
-    "plugin-api-version": "2.6.0"
+    "plugin-api-version": "2.9.0"
 }
