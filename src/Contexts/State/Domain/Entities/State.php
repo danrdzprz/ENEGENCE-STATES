@@ -1,8 +1,8 @@
 <?php
 
-namespace Src\Contexts\States\Domain\Entities;
+namespace Src\Contexts\State\Domain\Entities;
 
-final readonly class States
+final readonly class State
 {
     public function __construct(
         public string $cvegeo,

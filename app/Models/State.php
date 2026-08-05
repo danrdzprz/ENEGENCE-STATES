@@ -11,7 +11,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 use App\Traits\PaginationTrait;
 use App\Shared\Application\DTOs\PaginationOptions;
 
-class States extends Model
+class State extends Model
 {
     use PaginationTrait, HasFactory, SoftDeletes;
 
