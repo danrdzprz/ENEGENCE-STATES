@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('states', function (Blueprint $table) {
             $table->id();
             $table->string('cvegeo', 2)->unique();
-            $table->string('cve_ent', 2);
+            $table->string('cve_ent', 2)->unique();
             $table->string('nomgeo', 100);
             $table->string('nom_abrev', 50);
             $table->bigInteger('pob_total');

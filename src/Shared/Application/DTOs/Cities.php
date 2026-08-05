@@ -1,15 +1,15 @@
 <?php
 
-namespace App\Shared\Application\DTOs;
+namespace Src\Shared\Application\DTOs;
 
 readonly class Cities
 {
     /**
-     * @param array<City> $datos
+     * @param  array<City>  $datos
      */
     public function __construct(
         public array $datos,
-        public Metadatos $metadatos,
+        public CityMetadatos $metadatos,
         public int $numReg,
     ) {}
 
@@ -20,7 +20,7 @@ readonly class Cities
                 static fn (array $item): City => City::fromArray($item),
                 $data['datos']
             ),
-            metadatos: Metadatos::fromArray($data['metadatos']),
+            metadatos: CityMetadatos::fromArray($data['metadatos']),
             numReg: (int) $data['numReg'],
         );
     }
@@ -28,6 +28,7 @@ readonly class Cities
     public static function fromJson(string $json): self
     {
         $decoded = json_decode($json, true, 512, JSON_THROW_ON_ERROR);
+
         return self::fromArray($decoded);
     }
 
@@ -76,7 +77,7 @@ readonly class City
     }
 }
 
-readonly class Metadatos
+readonly class CityMetadatos
 {
     public function __construct(
         public string $fuenteInformacionEstadistica,

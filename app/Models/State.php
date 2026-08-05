@@ -2,18 +2,17 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Pagination\LengthAwarePaginator;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\SoftDeletes;
-
 use App\Traits\PaginationTrait;
-use App\Shared\Application\DTOs\PaginationOptions;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Pagination\LengthAwarePaginator;
+use Src\Shared\Application\DTOs\PaginationOptions;
 
 class State extends Model
 {
-    use PaginationTrait, HasFactory, SoftDeletes;
+    use HasFactory, PaginationTrait, SoftDeletes;
 
     protected $table = 'states';
 

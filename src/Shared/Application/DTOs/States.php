@@ -1,13 +1,11 @@
 <?php
 
-namespace App\Shared\Application\DTOs;
-
-use JsonSerializable;
+namespace Src\Shared\Application\DTOs;
 
 readonly class States
 {
     /**
-     * @param array<AllStates> $datos
+     * @param  array<AllStates>  $datos
      */
     public function __construct(
         public array $datos,
@@ -30,6 +28,7 @@ readonly class States
     public static function fromJson(string $json): self
     {
         $decoded = json_decode($json, true, 512, JSON_THROW_ON_ERROR);
+
         return self::fromArray($decoded);
     }
 

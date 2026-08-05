@@ -2,14 +2,11 @@
 
 namespace Src\Contexts\State\Infrastructure\Persistence\Repositories\Eloquent;
 
-use Src\Contexts\State\Domain\Contracts\StateRepositoryContract;
-
-use Src\Contexts\State\Domain\Entities\State;
-
 use App\Models\State as StateModel;
-
-use App\Shared\Application\DTOs\PaginationOptions;
-use App\Shared\Application\DTOs\Pagination; 
+use Src\Contexts\State\Domain\Contracts\StateRepositoryContract;
+use Src\Contexts\State\Domain\Entities\State;
+use Src\Shared\Application\DTOs\Pagination;
+use Src\Shared\Application\DTOs\PaginationOptions;
 
 class StateRepository implements StateRepositoryContract
 {
@@ -29,8 +26,75 @@ class StateRepository implements StateRepositoryContract
         ];
         $query = StateModel::query()->pagination($options, $valid_columns);
 
-        
         return Pagination::create($query);
-        
+
+    }
+
+    public function getStateById(int $id): ?State
+    {
+        $state = StateModel::query()->find($id);
+
+        if ($state === null) {
+            return null;
+        }
+
+        return $this->mapToEntity($state);
+    }
+
+    public function getStateByCveent(string $cveEnt): ?State
+    {
+        $state = StateModel::query()
+            ->where('cve_ent', $cveEnt)
+            ->first();
+
+        if ($state === null) {
+            return null;
+        }
+
+        return $this->mapToEntity($state);
+    }
+
+    public function createState(array $data): State
+    {
+        $state = StateModel::query()->create($data);
+
+        return $this->mapToEntity($state);
+    }
+
+    public function updateState(int $id, array $data): ?State
+    {
+        $state = StateModel::query()->find($id);
+
+        if ($state === null) {
+            return null;
+        }
+
+        $state->update($data);
+
+        return $this->mapToEntity($state->fresh());
+    }
+
+    public function deleteState(int $id): bool
+    {
+        $state = StateModel::query()->find($id);
+
+        if ($state === null) {
+            return false;
+        }
+
+        return (bool) $state->delete();
+    }
+
+    private function mapToEntity(StateModel $state): State
+    {
+        return State::create([
+            'cvegeo' => $state->cvegeo,
+            'cve_ent' => $state->cve_ent,
+            'nomgeo' => $state->nomgeo,
+            'nom_abrev' => $state->nom_abrev,
+            'pob_total' => (int) $state->pob_total,
+            'pob_femenina' => (int) $state->pob_femenina,
+            'pob_masculina' => (int) $state->pob_masculina,
+        ]);
     }
 }
