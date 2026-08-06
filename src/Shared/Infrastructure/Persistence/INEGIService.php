@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\Http;
 use Src\Shared\Application\DTOs\Cities;
 use Src\Shared\Application\DTOs\States;
 use Src\Shared\Domain\Contracts\INEGIServiceContract;
-use Src\Shared\Domain\Exceptions\GeneralJsonException;
+use Src\Shared\Domain\Exceptions\BaseException;
 
 class INEGIService implements INEGIServiceContract
 {
@@ -25,7 +25,7 @@ class INEGIService implements INEGIServiceContract
         });
 
         if (! is_array($response)) {
-            throw new GeneralJsonException('Invalid response from INEGI API');
+            throw new BaseException('Invalid response from INEGI API');
         }
 
         return States::fromArray($response);
@@ -38,7 +38,7 @@ class INEGIService implements INEGIServiceContract
         });
 
         if (! is_array($response)) {
-            throw new GeneralJsonException('Invalid response from INEGI API');
+            throw new BaseException('Invalid response from INEGI API');
         }
 
         return Cities::fromArray($response);

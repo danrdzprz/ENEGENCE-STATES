@@ -16,6 +16,8 @@ interface StateRepositoryContract
 
     public function createState(array $data): State;
 
+    public function sync(array $data): array;
+
     public function updateState(int $id, array $data): ?State;
 
     public function deleteState(int $id): bool;

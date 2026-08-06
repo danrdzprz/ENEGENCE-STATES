@@ -6,7 +6,7 @@ use Exception;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
-class GeneralJsonException extends Exception
+class BaseException extends Exception
 {
     protected $code = 500;
 

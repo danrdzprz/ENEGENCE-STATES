@@ -8,20 +8,17 @@ use App\Http\Controllers\Controller;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Src\Shared\Infrastructure\Http\Requests\PaginationRequest;
 
-use Src\Contexts\State\Application\UseCases\ListStatesUseCase;
-use Src\Contexts\State\Application\UseCases\GetStateByIdUseCase;
-use Src\Contexts\State\Application\UseCases\GetStateByCveentUseCase;
-use Src\Contexts\State\Application\UseCases\UpdateStateUseCase;
+
 use Src\Contexts\State\Application\Services\GetMunicipalitiesFromInegiService;
 use Src\Contexts\State\Application\Services\SyncStatesFromInegiService;
+use Src\Contexts\State\Application\Services\GetStateByCveentService;
+use Src\Contexts\State\Application\Services\ListStatesService;
 
 class StateController extends Controller
 {
     public function __construct(
-        private readonly ListStatesUseCase $listStatesUseCase,
-        private readonly GetStateByIdUseCase $getStateByIdUseCase,
-        private readonly GetStateByCveentUseCase $getStateByCveentUseCase,
-        private readonly UpdateStateUseCase $updateStateUseCase,
+        private readonly ListStatesService $listStatesService,
+        private readonly GetStateByCveentService $getStateByCveentService,
         private readonly GetMunicipalitiesFromInegiService $getMunicipalitiesFromInegiService,
         private readonly SyncStatesFromInegiService $syncStatesFromInegiService
     ) {}
@@ -31,7 +28,7 @@ class StateController extends Controller
     public function index(PaginationRequest $request)
     {
         $paginationOptions = $request->toPaginationOptions();
-        $pagination = $this->listStatesUseCase->execute($paginationOptions);
+        $pagination = $this->listStatesService->execute($paginationOptions);
 
         return response()->json($pagination);
     }
@@ -50,13 +47,7 @@ class StateController extends Controller
      */
     public function cities(string $id)
     {
-        $state = $this->getStateByIdUseCase->execute($id);
-
-        if ($state === null) {
-            return response()->json(['message' => __('api.states.not_found')], 404);
-        }
-
-        $municipalities = $this->getMunicipalitiesFromInegiService->execute($state->cve_ent);
+        $municipalities = $this->getMunicipalitiesFromInegiService->execute($id);
 
         return response()->json($municipalities);
     }
@@ -66,11 +57,7 @@ class StateController extends Controller
      */
     public function show(string $id)
     {
-        $state = $this->getStateByIdUseCase->execute($id);
-
-        if ($state === null) {
-            return response()->json(['message' => __('api.states.not_found')], 404);
-        }
+        $state = $this->getStateByCveentService->execute($id);
 
         return response()->json($state);
     }

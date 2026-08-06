@@ -61,6 +61,13 @@ class StateRepository implements StateRepositoryContract
         return $this->mapToEntity($state);
     }
 
+    public function sync(array $data): array
+    {
+        $states = StateModel::query()->upsert($data, ['cvegeo', 'cve_ent' ], [ 'nomgeo', 'nom_abrev', 'pob_total', 'pob_femenina', 'pob_masculina', 'updated_at']);
+
+        return array_map(fn ($state) => $this->mapToEntity($state), $states);
+    }
+
     public function updateState(int $id, array $data): ?State
     {
         $state = StateModel::query()->find($id);

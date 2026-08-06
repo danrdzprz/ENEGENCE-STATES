@@ -4,10 +4,16 @@ namespace Src\Contexts\State\Application\Services;
 
 use App\Models\State as StateModel;
 use Src\Shared\Domain\Contracts\INEGIServiceContract;
+use Src\Contexts\State\Application\UseCases\GetStateByCveentUseCase;
+use Src\Contexts\State\Application\UseCases\SyncStatesUseCase;
 
 final class SyncStatesFromInegiService
 {
-    public function __construct(private readonly INEGIServiceContract $inegiService) {}
+    public function __construct(
+        private readonly INEGIServiceContract $inegiService,
+        private readonly GetStateByCveentUseCase $getStateByCveentUseCase,
+        private readonly SyncStatesUseCase $syncStatesUseCase
+    ) {}
 
     public function execute(): int
     {
@@ -28,15 +34,13 @@ final class SyncStatesFromInegiService
             ];
         }, $states->datos);
 
+        dd($rows);
+
         if (count($rows) === 0) {
             return 0;
         }
 
-        StateModel::query()->upsert(
-            $rows,
-            ['cvegeo'],
-            ['cve_ent', 'nomgeo', 'nom_abrev', 'pob_total', 'pob_femenina', 'pob_masculina', 'updated_at']
-        );
+        $this->syncStatesUseCase->execute($rows);
 
         return count($rows);
     }
