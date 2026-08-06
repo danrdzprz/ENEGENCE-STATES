@@ -34,7 +34,7 @@ class INEGIService implements INEGIServiceContract
     public function getMunicipalities(string $cveEnt): Cities
     {
         $response = Cache::remember("municipalities_{$cveEnt}", 60 * 60 * 24, function () use ($cveEnt) {
-            return Http::get("{$this->baseUrl}/mgmm/{$cveEnt}")->json();
+            return Http::get("{$this->baseUrl}/mgem/{$cveEnt}")->json();
         });
 
         if (! is_array($response)) {
