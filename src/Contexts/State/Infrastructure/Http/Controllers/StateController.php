@@ -6,7 +6,7 @@ use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 
 use Symfony\Component\HttpFoundation\JsonResponse;
-use Src\Shared\Infrastructure\Http\Requests\PaginationRequest;
+use Src\Shared\Infrastructure\Http\Requests\DataTablesRequest;
 
 
 use Src\Contexts\State\Application\Services\GetMunicipalitiesFromInegiService;
@@ -25,7 +25,7 @@ class StateController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index(PaginationRequest $request)
+    public function index(DataTablesRequest $request)
     {
         $paginationOptions = $request->toPaginationOptions();
         $pagination = $this->listStatesService->execute($paginationOptions);

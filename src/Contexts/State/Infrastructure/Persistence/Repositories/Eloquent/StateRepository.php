@@ -26,7 +26,12 @@ class StateRepository implements StateRepositoryContract
         ];
         $query = StateModel::query()->pagination($options, $valid_columns)->toArray();
 
-        return Pagination::create($query);
+        return Pagination::create([
+            'draw' => $options->draw,
+            'recordsTotal' => $query['total'],
+            'recordsFiltered' => $query['total'],
+            'data' => $query['data'],
+        ]);
 
     }
 
