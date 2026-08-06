@@ -63,9 +63,23 @@ class StateRepository implements StateRepositoryContract
 
     public function sync(array $data): array
     {
-        $states = StateModel::query()->upsert($data, ['cvegeo', 'cve_ent' ], [ 'nomgeo', 'nom_abrev', 'pob_total', 'pob_femenina', 'pob_masculina', 'updated_at']);
+        if (count($data) === 0) {
+            return [];
+        }
 
-        return array_map(fn ($state) => $this->mapToEntity($state), $states);
+        StateModel::query()->upsert(
+            $data,
+            ['cvegeo', 'cve_ent'],
+            ['nomgeo', 'nom_abrev', 'pob_total', 'pob_femenina', 'pob_masculina', 'updated_at']
+        );
+
+        $cvegeoList = array_column($data, 'cvegeo');
+
+        $states = StateModel::query()
+            ->whereIn('cvegeo', $cvegeoList)
+            ->get();
+
+        return $states->map(fn (StateModel $state): State => $this->mapToEntity($state))->all();
     }
 
     public function updateState(int $id, array $data): ?State

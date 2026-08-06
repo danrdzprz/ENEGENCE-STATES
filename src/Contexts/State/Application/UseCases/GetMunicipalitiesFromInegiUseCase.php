@@ -2,15 +2,15 @@
 
 namespace Src\Contexts\State\Application\UseCases;
 
-use Src\Contexts\State\Application\Services\GetMunicipalitiesFromInegiService;
 use Src\Shared\Application\DTOs\Cities;
+use Src\Shared\Domain\Contracts\INEGIServiceContract;
 
 final class GetMunicipalitiesFromInegiUseCase
 {
-    public function __construct(private readonly GetMunicipalitiesFromInegiService $service) {}
+    public function __construct(private readonly INEGIServiceContract $inegiService) {}
 
     public function execute(string $cveEnt): Cities
     {
-        return $this->service->execute($cveEnt);
+        return $this->inegiService->getMunicipalities($cveEnt);
     }
 }
