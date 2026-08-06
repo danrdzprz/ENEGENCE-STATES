@@ -24,7 +24,7 @@ class StateRepository implements StateRepositoryContract
             'created_at' => 'states.created_at',
             'updated_at' => 'states.updated_at',
         ];
-        $query = StateModel::query()->pagination($options, $valid_columns);
+        $query = StateModel::query()->pagination($options, $valid_columns)->toArray();
 
         return Pagination::create($query);
 

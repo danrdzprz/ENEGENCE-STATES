@@ -13,7 +13,7 @@ use Src\Contexts\State\Application\UseCases\GetStateByIdUseCase;
 use Src\Contexts\State\Application\UseCases\GetStateByCveentUseCase;
 use Src\Contexts\State\Application\UseCases\UpdateStateUseCase;
 use Src\Contexts\State\Application\Services\GetMunicipalitiesFromInegiService;
-use Src\Contexts\State\Applications\Services\SyncStatesFromInegiService;
+use Src\Contexts\State\Application\Services\SyncStatesFromInegiService;
 
 class StateController extends Controller
 {

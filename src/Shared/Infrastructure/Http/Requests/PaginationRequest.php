@@ -4,7 +4,7 @@ namespace Src\Shared\Infrastructure\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
 
-use Src\Shared\Domain\Entities\PaginationOptions;
+use Src\Shared\Application\DTOs\PaginationOptions;
 
 class PaginationRequest extends FormRequest
 {
