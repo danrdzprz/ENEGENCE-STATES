@@ -18,6 +18,12 @@ class StateServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
-        $this->loadRoutesFrom(__DIR__ . '/Http/Routes/State.php');
+        // set api prefix for the routes and middleware for the routes
+        $this->app['router']->group([
+            'prefix' => 'api',
+            'middleware' => ['api'],
+        ], function ($router) {
+            $this->loadRoutesFrom(__DIR__ . '/Http/Routes/State.php');
+        });
     }
 }

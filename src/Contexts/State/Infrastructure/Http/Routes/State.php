@@ -2,4 +2,15 @@
 
 use Illuminate\Support\Facades\Route;
 
-// Define your routes here
+use Src\Contexts\State\Infrastructure\Http\Controllers\StateController;
+
+Route::prefix('states')->group(function () {
+    //GET /api/states
+    Route::get('/', [StateController::class, 'index']);
+    //GET /api/states/sync
+    Route::get('/sync', [StateController::class, 'sync']);
+    //GET /api/states/{id}/cities
+    Route::get('/{id}/cities', [StateController::class, 'cities']);
+    //GET /api/states/{id}
+    Route::get('/{id}', [StateController::class, 'show']);
+});
