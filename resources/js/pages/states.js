@@ -11,6 +11,11 @@ $(document).ready(function () {
             url: '/api/states',
             type: 'GET',
             dataType: 'json',
+            error: function (xhr, status, error) {
+                console.error('Error fetching states:', error);
+                showNotification('Network connection lost or server error occurred.', 'danger');
+                $('#states-table_processing').hide();
+            }
         },
         columnDefs: [
             {

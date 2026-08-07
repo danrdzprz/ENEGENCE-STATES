@@ -49,7 +49,12 @@ $(document).ready(function () {
         language: languageEs,
         ajax: {
             url: '/api/states/' + window.Laravel.state.cve_ent + '/cities',
-            dataSrc: 'datos'
+            dataSrc: 'datos',
+            error: function (xhr, status, error) {
+                console.error('Error fetching cities:', error);
+                showNotification('Network connection lost or server error occurred.', 'danger');
+                $('#cities-table_processing').hide();
+            }
         },
         columnDefs: [
             {
