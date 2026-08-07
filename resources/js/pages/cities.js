@@ -2,7 +2,6 @@ import Chart from 'chart.js/auto';
 
 $(document).ready(function () {
     //data for state population chart
-    console.log(window.Laravel.state);
     const data = {
         labels: [
             'Mujeres',
@@ -27,14 +26,11 @@ $(document).ready(function () {
                 tooltip: {
                     callbacks: {
                         label: function (context) {
-                            // Obtiene el total de todos los datos en el gráfico
                             const dataset = context.dataset;
                             const total = dataset.data.reduce((sum, value) => sum + value, 0);
 
-                            // Obtiene el valor actual
                             const value = context.raw;
 
-                            // Calcula el porcentaje
                             const percentage = ((value / total) * 100).toFixed(1);
 
                             return `${context.label}: ${value.toLocaleString()} (${percentage}%)`;
@@ -61,12 +57,10 @@ $(document).ready(function () {
                 className: 'popover-metric-cell',
                 render: function (data, type, row) {
                     if (type === 'display') {
-                        // return data.toLocaleString();
-                        // Build dynamic HTML layout inside the popover
+                        // popover content with population breakdown and percentage of women and men
                         const total_people = row.pob_femenina + row.pob_masculina;
                         const percentage_woman = total_people > 0 ? (row.pob_femenina / total_people) * 100 : 0;
                         const percentage_men = total_people > 0 ? (row.pob_masculina / total_people) * 100 : 0;
-                        //add rise and fall icons based on the percentage of men and women
                         const riseUpIcon = `<i class='bi bi-arrow-up text-success'></i>`;
                         const fallDownIcon = `<i class='bi bi-arrow-down text-danger'></i>`;
                         const icon_woman = percentage_woman > percentage_men ? riseUpIcon : fallDownIcon;
@@ -97,7 +91,7 @@ $(document).ready(function () {
             },
         ],
         drawCallback: function () {
-            // Initialize popovers after the table is drawn
+
             const popoverTriggerList = document.querySelectorAll('[data-bs-toggle="popover"]');
             const popoverList = [...popoverTriggerList].map(popoverTriggerEl =>
                 new bootstrap.Popover(popoverTriggerEl)

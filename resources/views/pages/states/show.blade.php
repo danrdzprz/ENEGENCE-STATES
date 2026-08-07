@@ -1,20 +1,5 @@
 @extends('layouts.app')
 
-@section('header')
-    <style>
-        /* Visual cue indicating hover functionality */
-        .popover-metric-cell {
-            cursor: pointer;
-            text-decoration: underline dotted #0d6efd;
-            font-weight: 500;
-        }
-
-        /* Custom min-width for the popover to prevent text cramping */
-        .custom-popover {
-            --bs-popover-max-width: 280px;
-        }
-    </style>
-@endsection
 
 @section('content')
     <div class="container">

@@ -25,16 +25,20 @@
 </head>
 
 <body>
-    <div id="app" class="container mb-5">
-
-    </div>
+  
 
     <main class="container main-container my-5">
         @yield('content')
+
+        <!-- Global Toast Container -->
+        <div class="toast-container position-fixed bottom-0 end-0 p-3" >
+            <!-- Toasts will be dynamically appended here via JavaScript -->
+        </div>
     </main>
 
     {{-- footer --}}
-    <footer class="footer mt-auto py-3 bg-light">
+    {{-- align to end of page --}}
+    <footer class="footer mt-auto py-3">
         <div class="container text-center">
             <span class="text-muted">© {{ date('Y') }} Designed by Daniel Rodriguez.</span>
         </div>
