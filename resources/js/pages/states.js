@@ -1,9 +1,12 @@
 
 $(document).ready(function () {
 
-    new DataTable('#states-table', {
+    
+
+    const statesTable = new DataTable('#states-table', {
         processing: true,
         serverSide: true,
+        language: languageEs,
         ajax: {
             url: '/api/states',
             type: 'GET',
@@ -37,4 +40,29 @@ $(document).ready(function () {
             { data: 'pob_total', name: 'pob_total' }
         ]
     });
+
+    // check idempotency of the sync button, disable it while the request is being processed
+    $('#sync-states-button').click(function () {
+        
+        // disable the button to prevent multiple clicks
+        $('#sync-states-button').prop('disabled', true);
+
+        $.ajax({
+            url: '/api/states/sync',
+            type: 'GET',
+            dataType: 'json',
+            success: function (data) {
+                // reload the datatable
+                statesTable.ajax.reload();
+            },
+            error: function (xhr, status, error) {
+                console.error('Error syncing states:', error);
+            },
+            complete: function () {
+                // re-enable the button after the request is complete
+                $('#sync-states-button').prop('disabled', false);
+            }
+        });
+    });
+
 });

@@ -9,6 +9,6 @@ Route::get('/', function () {
 });
 
 // GET /states
-Route::get('states', [StateController::class, 'index'])->name('api.states.index');
+Route::get('states', [StateController::class, 'index'])->name('web.states.index');
 // GET /states/{id}
-Route::get('states/{id}', [StateController::class, 'show'])->name('api.states.show');
+Route::get('states/{id}', [StateController::class, 'show'])->name('web.states.show');

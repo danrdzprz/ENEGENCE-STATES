@@ -1,9 +1,8 @@
 
 $(document).ready(function () {
 
-    console.log(window.Laravel.state);
-
     new DataTable('#cities-table', {
+        language: languageEs,
         ajax: {
             url: '/api/states/' + window.Laravel.state.cve_ent + '/cities',
             dataSrc: 'datos'
