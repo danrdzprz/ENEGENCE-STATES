@@ -49,30 +49,30 @@ readonly class City
 {
     public function __construct(
         public string $cvegeo,
-        public string $cveEnt,
-        public string $cveMun,
+        public string $cve_ent,
+        public string $cve_mun,
         public string $nomgeo,
-        public string $cveCab,
-        public ?string $nomCab,
-        public int $pobTotal,
-        public int $pobFemenina,
-        public int $pobMasculina,
-        public int $totalViviendasHabitadas,
+        public string $cve_cab,
+        public ?string $nom_cab,
+        public ?int $pob_total,
+        public int $pob_femenina,
+        public int $pob_masculina,
+        public int $total_viviendas_habitadas,
     ) {}
 
     public static function fromArray(array $data): self
     {
         return new self(
             cvegeo: $data['cvegeo'],
-            cveEnt: $data['cve_ent'],
-            cveMun: $data['cve_mun'],
+            cve_ent: $data['cve_ent'],
+            cve_mun: $data['cve_mun'],
             nomgeo: $data['nomgeo'],
-            cveCab: $data['cve_cab'],
-            nomCab: $data['nom_cab'] ?? null,
-            pobTotal: (int) $data['pob_total'],
-            pobFemenina: (int) $data['pob_femenina'],
-            pobMasculina: (int) $data['pob_masculina'],
-            totalViviendasHabitadas: (int) $data['total_viviendas_habitadas'],
+            cve_cab: $data['cve_cab'],
+            nom_cab: $data['nom_cab'] ?? null,
+            pob_total: (int) (isset($data['pob_total']) ? $data['pob_total'] : null),
+            pob_femenina: (int) (isset($data['pob_femenina']) ? $data['pob_femenina'] : null),
+            pob_masculina: (int) (isset($data['pob_masculina']) ? $data['pob_masculina'] : null),
+            total_viviendas_habitadas: (int) (isset($data['total_viviendas_habitadas']) ? $data['total_viviendas_habitadas'] : null),
         );
     }
 }

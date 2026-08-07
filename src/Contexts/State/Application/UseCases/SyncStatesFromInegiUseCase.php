@@ -21,12 +21,12 @@ final class SyncStatesFromInegiUseCase
         $rows = array_map(static function ($item) use ($now): array {
             return [
                 'cvegeo' => $item->cvegeo,
-                'cve_ent' => $item->cveEnt,
+                'cve_ent' => $item->cve_ent,
                 'nomgeo' => $item->nomgeo,
-                'nom_abrev' => $item->nomAbrev,
-                'pob_total' => (int) $item->pobTotal,
-                'pob_femenina' => (int) $item->pobFemenina,
-                'pob_masculina' => (int) $item->pobMasculina,
+                'nom_abrev' => $item->nom_abrev,
+                'pob_total' => (int) $item->pob_total,
+                'pob_femenina' => (int) $item->pob_femenina,
+                'pob_masculina' => (int) $item->pob_masculina,
                 'created_at' => $now,
                 'updated_at' => $now,
             ];

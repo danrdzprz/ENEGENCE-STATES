@@ -19,11 +19,11 @@ $(document).ready(function () {
             },
         ],
         columns: [
-            { data: 'cveEnt', name: 'cveEnt' },
-            { data: 'cveMun', name: 'cveMun' },
+            { data: 'cve_ent', name: 'cveEnt' },
+            { data: 'cve_mun', name: 'cveMun' },
             { data: 'nomgeo', name: 'nomgeo' },
-            { data: 'nomCab', name: 'nomCab' },
-            { data: 'pobTotal', name: 'pobTotal' }
+            { data: 'nom_cab', name: 'nomCab' },
+            { data: 'pob_total', name: 'pobTotal' }
         ]
     });
 });

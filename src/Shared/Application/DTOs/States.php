@@ -70,26 +70,26 @@ readonly class AllStates
 {
     public function __construct(
         public string $cvegeo,
-        public string $cveEnt,
+        public string $cve_ent,
         public string $nomgeo,
-        public string $nomAbrev,
-        public int $pobTotal,
-        public int $pobFemenina,
-        public int $pobMasculina,
-        public int $totalViviendasHabitadas,
+        public string $nom_abrev,
+        public int $pob_total,
+        public int $pob_femenina,
+        public int $pob_masculina,
+        public int $total_viviendas_habitadas,
     ) {}
 
     public static function fromArray(array $data): self
     {
         return new self(
             cvegeo: $data['cvegeo'],
-            cveEnt: $data['cve_ent'],
+            cve_ent: $data['cve_ent'],
             nomgeo: $data['nomgeo'],
-            nomAbrev: $data['nom_abrev'],
-            pobTotal: (int) $data['pob_total'],
-            pobFemenina: (int) $data['pob_femenina'],
-            pobMasculina: (int) $data['pob_masculina'],
-            totalViviendasHabitadas: (int) $data['total_viviendas_habitadas'],
+            nom_abrev: $data['nom_abrev'],
+            pob_total: (int) $data['pob_total'],
+            pob_femenina: (int) $data['pob_femenina'],
+            pob_masculina: (int) $data['pob_masculina'],
+            total_viviendas_habitadas: (int) $data['total_viviendas_habitadas'],
         );
     }
 
@@ -97,13 +97,13 @@ readonly class AllStates
     {
         return [
             'cvegeo' => $this->cvegeo,
-            'cve_ent' => $this->cveEnt,
+            'cve_ent' => $this->cve_ent,
             'nomgeo' => $this->nomgeo,
-            'nom_abrev' => $this->nomAbrev,
-            'pob_total' => (string) $this->pobTotal,
-            'pob_femenina' => (string) $this->pobFemenina,
-            'pob_masculina' => (string) $this->pobMasculina,
-            'total_viviendas_habitadas' => (string) $this->totalViviendasHabitadas,
+            'nom_abrev' => $this->nom_abrev,
+            'pob_total' => (string) $this->pob_total,
+            'pob_femenina' => (string) $this->pob_femenina,
+            'pob_masculina' => (string) $this->pob_masculina,
+            'total_viviendas_habitadas' => (string) $this->total_viviendas_habitadas,
         ];
     }
 }
