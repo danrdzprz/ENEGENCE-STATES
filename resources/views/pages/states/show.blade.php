@@ -19,62 +19,78 @@
 @section('content')
     <div class="container">
         <div class="row mb-2">
-            <div class="col-md-8 ml-md-auto">
-                {{-- add an arrow icon to return --}}
+            <div class="col-md-12">
+
                 <a href="{{ route('web.states.index') }}" class="btn btn-outline-primary mb-3">
                     <i class="bi bi-arrow-left"></i> {{ __('web.common.back') }}
                 </a>
 
-                <div class="row g-0 border rounded overflow-hidden flex-md-row mb-4 shadow-sm h-md-250 position-relative">
 
+                <div class="col d-flex mt-3 flex-column position-static">
+                    <p class="h1">{{ $state->nomgeo ?? '' }}</p>
+                </div>
 
-                    <div class="col p-4 d-flex flex-column position-static">
-                        <h1>{{ __('web.states.show.title', ['state' => $state->nomgeo ?? '']) }}</h1>
-                        {{ __('web.states.show.description', ['state' => $state->nomgeo ?? '']) }}
-                    </div>
-                </div>
-                <div class="row g-0 border rounded overflow-hidden flex-md-row mb-4 shadow-sm h-md-250 position-relative">
-                    <div class="col p-4 d-flex flex-column position-static">
-                        <h1>{{ __('web.states.show.population_chart') }}</h1>
-                        <canvas id="populationChart" width="400" height="200"></canvas>
-                    </div>
-                </div>
             </div>
 
         </div>
-        {{-- show state details --}}
 
-        <div class="row mb-2">
-            <div class="col-md-8 ml-md-auto">
-                <div class="row g-0 border rounded overflow-hidden flex-md-row mb-4 shadow-sm h-md-250 position-relative">
-                    <div class="col p-4 d-flex flex-column position-static">
-                        <h1>{{ __('web.states.show.details') }}</h1>
-                        <ul>
-                            <li>{{ __('web.states.show.state_code', ['state_code' => $state->cve_ent ?? '']) }}</li>
-                            <li>{{ __('web.states.show.state_name', ['state_name' => $state->nomgeo ?? '']) }}</li>
-                            <li>{{ __('web.states.show.population', ['population' => number_format($state->pob_total ?? 0)]) }}</li>
-                            <li>{{ __('web.states.show.female_population', ['female_population' => number_format($state->pob_femenina ?? 0)]) }}
-                            </li>
-                            <li>{{ __('web.states.show.male_population', ['male_population' => number_format($state->pob_masculina ?? 0)]) }}
-                            </li>
-                        </ul>
+        <div class="card mb-4">
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-9 d-flex flex-column position-static">
+                        <p class="h4">{{ __('web.states.show.description') }}</p>
+
+
+                        <div class="row">
+                            <div class="col">
+
+                                <div class="d-flex flex-row">
+                                    <p class="me-2"><strong>{{ __('web.states.show.state_code') }}</strong></p>
+                                    <p class="text-body-secondary">{{ $state->cve_ent ?? '' }}</p>
+                                </div>
+                                <div class="d-flex flex-row">
+                                    <p class="me-2"><strong>{{ __('web.states.show.state_name') }}</strong></p>
+                                    <p class="text-body-secondary">{{ $state->nomgeo ?? '' }}</p>
+                                </div>
+                                <div class="d-flex flex-row">
+                                    <p class="me-2"><strong>{{ __('web.states.show.population') }}</strong></p>
+                                    <p class="text-body-secondary">{{ number_format($state->pob_total ?? 0) }}</p>
+                                </div>
+
+                            </div>
+                            <div class="col">
+                                <div class="d-flex flex-row">
+                                    <p class="me-2"><strong>{{ __('web.states.show.female_population') }}</strong></p>
+                                    <p class="text-body-secondary">{{ number_format($state->pob_femenina ?? 0) }}</p>
+                                </div>
+                                <div class="d-flex flex-row">
+                                    <p class="me-2"><strong>{{ __('web.states.show.male_population') }}</strong></p>
+                                    <p class="text-body-secondary">{{ number_format($state->pob_masculina ?? 0) }}</p>
+                                </div>
+                            </div>
+                        </div>
+                      
+                    </div>
+                    <div class="col d-flex flex-column position-static">
+                        <h4>{{ __('web.states.show.population_chart') }}</h4>
+                        <canvas id="populationChart" width="100" height="100"></canvas>
                     </div>
                 </div>
             </div>
         </div>
 
         <div class="row">
-
-            <div class="container mt-5">
+            <p class="h4">{{ __('web.states.show.cities') }}</p>
+            <div class="container">
                 <div class="card">
                     <div class="card-body">
                         <table id="cities-table" class="table table-striped table-bordered" style="width:100%">
                             <thead>
                                 <tr>
-                                    <th>Clave de Entidad</th>
-                                    <th>Clave de Municipio</th>
-                                    <th>Nombre </th>
-                                    <th>Población</th>
+                                    <th>{{ __('web.states.show.table_headers.geo_key') }}</th>
+                                    <th>{{ __('web.states.show.table_headers.agee_key') }}</th>
+                                    <th>{{ __('web.states.show.table_headers.name') }}</th>
+                                    <th>{{ __('web.states.show.table_headers.total_population') }}</th>
                                 </tr>
                             </thead>
                         </table>

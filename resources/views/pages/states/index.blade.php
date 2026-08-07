@@ -2,32 +2,14 @@
 
 @section('content')
     <div class="container">
-        <div class="row mb-2">
-            <div class="col-md-8 ml-md-auto">
-                <div class="row g-0 border rounded overflow-hidden flex-md-row mb-4 shadow-sm h-md-250 position-relative">
-                    <div class="col p-4 d-flex flex-column position-static">
-                        {{ __('web.states.index.title') }}
-                    </div>
-                </div>
-            </div>
-
-            <div class="col-md-4 ml-md-auto">
-                <div class="row g-0 border rounded overflow-hidden flex-md-row mb-4 shadow-sm h-md-250 position-relative">
-                    <div class="col p-4 d-flex flex-column position-static">
-                        {{-- button to sync states --}}
-                        {{-- <form action="{{ route('api.states.sync') }}" method="POST">
-                            @csrf --}}
-                            {{-- <button type="submit" class="btn btn-primary">{{ __('web.states.index.sync_button') }}</button> --}}
-                            <button type="button" class="btn btn-primary" id="sync-states-button">{{ __('web.states.index.sync_button') }}</button>
-                        {{-- </form> --}}
-                    </div>
-                </div>
-            </div>
-        </div>
 
         <div class="row">
+            <div class="d-flex justify-content-between align-items-center mb-1">
+                <p class="h1">{{ __('web.states.index.title') }}</p>
+                <button type="button" class="btn btn-primary" id="sync-states-button">{{ __('web.states.index.sync_button') }}</button>
+            </div>
 
-            <div class="container mt-5">
+            <div class="container">
                 <div class="card">
                     <div class="card-body">
 
@@ -35,10 +17,10 @@
                         <table id="states-table" class="table table-striped table-bordered" style="width:100%">
                             <thead>
                                 <tr>
-                                    <th>Clave geoestadística</th>
-                                    <th>Clave del AGEE</th>
-                                    <th>Nombre del estado</th>
-                                    <th>Población total del estado</th>
+                                    <th>{{ __('web.states.index.table_headers.geo_key') }}</th>
+                                    <th>{{ __('web.states.index.table_headers.agee_key') }}</th>
+                                    <th>{{ __('web.states.index.table_headers.name') }}</th>
+                                    <th>{{ __('web.states.index.table_headers.total_population') }}</th>
                                 </tr>
                             </thead>
                         </table>

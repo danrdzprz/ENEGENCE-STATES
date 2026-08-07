@@ -26,17 +26,17 @@ $(document).ready(function () {
             plugins: {
                 tooltip: {
                     callbacks: {
-                        label: function(context) {
+                        label: function (context) {
                             // Obtiene el total de todos los datos en el gráfico
                             const dataset = context.dataset;
                             const total = dataset.data.reduce((sum, value) => sum + value, 0);
-                            
+
                             // Obtiene el valor actual
                             const value = context.raw;
-                            
+
                             // Calcula el porcentaje
                             const percentage = ((value / total) * 100).toFixed(1);
-                            
+
                             return `${context.label}: ${value.toLocaleString()} (${percentage}%)`;
                         }
                     }
@@ -66,29 +66,43 @@ $(document).ready(function () {
                         const total_people = row.pob_femenina + row.pob_masculina;
                         const percentage_woman = total_people > 0 ? (row.pob_femenina / total_people) * 100 : 0;
                         const percentage_men = total_people > 0 ? (row.pob_masculina / total_people) * 100 : 0;
+                        //add rise and fall icons based on the percentage of men and women
+                        const riseUpIcon = `<i class='bi bi-arrow-up text-success'></i>`;
+                        const fallDownIcon = `<i class='bi bi-arrow-down text-danger'></i>`;
+                        const icon_woman = percentage_woman > percentage_men ? riseUpIcon : fallDownIcon;
+                        const icon_men = percentage_men > percentage_woman ? riseUpIcon : fallDownIcon;
                         var popoverContent = `
                             <div class='mb-2 small'>
-                                <strong>Female Population:</strong> ${row.pob_femenina.toLocaleString()} (${percentage_woman.toFixed(2)}%)<br/>
-                                <strong>Male Population:</strong> ${row.pob_masculina.toLocaleString()} (${percentage_men.toFixed(2)}%)
+                                 <strong>Mujeres:</strong> ${row.pob_femenina.toLocaleString()} (${percentage_woman.toFixed(2)}%) ${icon_woman}<br/>
+                                <strong>Hombres:</strong> ${row.pob_masculina.toLocaleString()} (${percentage_men.toFixed(2)}%) ${icon_men}
                             </div>
-                            <div class='progress' style='height: 16px;'>
-                                <div class='progress-bar bg-primary' role='progressbar' style='width: ${percentage_woman.toFixed(2)}%' aria-valuenow='${percentage_woman.toFixed(2)}' aria-valuemin='0' aria-valuemax='100'>${percentage_woman.toFixed(2)}%</div>
-                                <div class='progress-bar bg-info text-dark' role='progressbar' style='width: ${percentage_men.toFixed(2)}%' aria-valuenow='${percentage_men.toFixed(2)}' aria-valuemin='0' aria-valuemax='100'>${percentage_men.toFixed(2)}%</div>
-                            </div>
+                            
                         `;
 
+                        const escapedContent = popoverContent.replace(/"/g, '&quot;');
+
                         return `<span class="popover-trigger" 
-                                  data-bs-toggle="popover" 
-                                  data-bs-custom-class="custom-popover"
-                                  data-bs-title="Population Breakdown" 
-                                  data-bs-content="${encodeURIComponent(popoverContent)}">
+                                    data-bs-toggle="popover" 
+                                    data-bs-title="Desglose de Población"
+                                    data-bs-html="true"
+                                    data-bs-custom-class="custom-popover"
+                                    data-bs-trigger="hover focus"
+                                    data-bs-content="${popoverContent}">
                               ${total_people.toLocaleString()}
                             </span>`;
+
                     }
                     return data;
                 }
             },
         ],
+        drawCallback: function () {
+            // Initialize popovers after the table is drawn
+            const popoverTriggerList = document.querySelectorAll('[data-bs-toggle="popover"]');
+            const popoverList = [...popoverTriggerList].map(popoverTriggerEl =>
+                new bootstrap.Popover(popoverTriggerEl)
+            );
+        },
         columns: [
             { data: 'cve_ent', name: 'cveEnt' },
             { data: 'cve_mun', name: 'cveMun' },

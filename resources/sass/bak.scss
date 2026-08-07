@@ -1,0 +1,138 @@
+// Fonts
+@import url('https://fonts.bunny.net/css?family=Nunito');
+
+// Variables
+@import 'variables';
+
+/* Neo-brutalism theme tokens */
+$body-bg: #fff7e6;
+$body-color: #111111;
+
+$primary: #00a6ff;
+$secondary: #ff69b4;
+$success: #48d597;
+$info: #7a77ff;
+$warning: #ffd84d;
+$danger: #ff5a5f;
+$light: #ffffff;
+$dark: #111111;
+
+$border-width: 3px;
+$border-color: #111111;
+$border-radius: 0;
+$border-radius-sm: 0;
+$border-radius-lg: 0;
+$border-radius-xl: 0;
+$border-radius-2xl: 0;
+$border-radius-pill: 0;
+
+$btn-border-radius: 0;
+$input-border-radius: 0;
+$card-border-radius: 0;
+$modal-content-border-radius: 0;
+$dropdown-border-radius: 0;
+$alert-border-radius: 0;
+
+/* Bootstrap */
+@import 'bootstrap/scss/bootstrap';
+
+// dataTables
+@import 'datatables.net-bs5/css/dataTables.bootstrap5.css';
+
+body {
+  --dot-bg: #ffffff;
+  --dot-color: #111111;
+  --dot-size: 1px;
+  --dot-space: 22px;
+  font-weight: 600;
+  background:
+    linear-gradient(90deg, var(--dot-bg) calc(var(--dot-space) - var(--dot-size)), transparent 1%) center / var(--dot-space) var(--dot-space),
+    linear-gradient(var(--dot-bg) calc(var(--dot-space) - var(--dot-size)), transparent 1%) center / var(--dot-space) var(--dot-space),
+    var(--dot-color);
+}
+
+
+.btn,
+.card,
+.navbar,
+.modal-content,
+.dropdown-menu,
+.alert,
+.form-control,
+.form-select,
+.input-group-text,
+.table,
+.pagination .page-link {
+  border: 3px solid #111111 !important;
+  border-radius: 0 !important;
+  box-shadow: 6px 6px 0 #111111;
+}
+
+.btn:hover{
+  transform: translate(-2px, -2px);
+  box-shadow: 8px 8px 0 #111111;
+}
+
+.form-control:focus,
+.form-select:focus,
+.btn:focus {
+  box-shadow: 6px 6px 0 #111111 !important;
+  border-color: #111111 !important;
+}
+
+/* DataTables neo-brutalism alignment */
+.dataTables_wrapper {
+  .dataTables_filter input,
+  .dataTables_length select {
+    border: 3px solid #111111 !important;
+    border-radius: 0 !important;
+    box-shadow: 4px 4px 0 #111111;
+    background-color: #ffffff;
+    color: #111111;
+  }
+
+  table.dataTable {
+    border: 3px solid #111111 !important;
+    box-shadow: 6px 6px 0 #111111;
+
+    thead th,
+    thead td {
+      background-color: #ffd84d !important;
+      color: #111111 !important;
+      border-bottom: 3px solid #111111 !important;
+    }
+
+    tbody tr:nth-child(even) {
+      background-color: #fff0f7;
+    }
+
+    tbody tr:hover {
+      background-color: #d7f0ff !important;
+    }
+  }
+
+  .dataTables_paginate .paginate_button {
+    border: 3px solid #111111 !important;
+    border-radius: 0 !important;
+    background: #ffffff !important;
+    color: #111111 !important;
+    box-shadow: 4px 4px 0 #111111;
+    margin-left: 0.25rem;
+  }
+
+  .dataTables_paginate .paginate_button.current,
+  .dataTables_paginate .paginate_button.current:hover {
+    background: #00a6ff !important;
+    color: #111111 !important;
+  }
+
+  .pagination .page-item .page-link {
+    background: #ffffff;
+    color: #111111;
+  }
+
+  .pagination .page-item.active .page-link {
+    background: #00a6ff !important;
+    color: #111111 !important;
+  }
+}

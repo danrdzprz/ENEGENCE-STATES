@@ -4,19 +4,248 @@
 // Variables
 @import 'variables';
 
-// Bootstrap
+/* Bootstrap */
 @import 'bootstrap/scss/bootstrap';
 
-//dataTables
+// dataTables
 @import 'datatables.net-bs5/css/dataTables.bootstrap5.css';
 
+/* ================================
+   Modern Tech / Corporate Minimalist
+   ================================ */
+
+:root {
+    --app-bg: #f5f7fb;
+    --surface: #ffffff;
+    --surface-soft: #f8fafc;
+    --text-main: #0f172a;
+    --text-muted: #64748b;
+    --border-color: #e2e8f0;
+    --primary: #2563eb;
+    --primary-soft: #dbeafe;
+    --success: #16a34a;
+    --warning: #d97706;
+    --danger: #dc2626;
+    --shadow-soft: 0 10px 30px rgba(15, 23, 42, 0.06);
+    --radius-sm: 10px;
+    --radius-md: 14px;
+    --radius-lg: 18px;
+}
+
+html,
 body {
-  --dot-bg: white;
-  --dot-color: black;
-  --dot-size: 1px;
-  --dot-space: 22px;
-	background:
-		linear-gradient(90deg, var(--dot-bg) calc(var(--dot-space) - var(--dot-size)), transparent 1%) center / var(--dot-space) var(--dot-space),
-		linear-gradient(var(--dot-bg) calc(var(--dot-space) - var(--dot-size)), transparent 1%) center / var(--dot-space) var(--dot-space),
-		var(--dot-color);
+    background-color: var(--app-bg);
+    color: var(--text-main);
+    font-family: 'Nunito', system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    letter-spacing: 0.01em;
+}
+
+/* Layout surfaces */
+.container,
+.container-fluid {
+    position: relative;
+}
+
+.card,
+.modal-content,
+.dropdown-menu {
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-soft);
+    background: var(--surface);
+}
+
+.card-header,
+.modal-header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border-color);
+    color: var(--text-main);
+    font-weight: 700;
+}
+
+.card-footer,
+.modal-footer {
+    background: var(--surface);
+    border-top: 1px solid var(--border-color);
+}
+
+/* Navigation */
+.navbar {
+    border-bottom: 1px solid var(--border-color);
+    background: rgba(255, 255, 255, 0.9) !important;
+    backdrop-filter: blur(10px);
+}
+
+.navbar .navbar-brand,
+.navbar .nav-link {
+    color: var(--text-main) !important;
+    font-weight: 600;
+}
+
+.navbar .nav-link.active,
+.navbar .nav-link:hover {
+    color: var(--primary) !important;
+}
+
+/* Typography */
+h1, h2, h3, h4, h5, h6 {
+    color: var(--text-main);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+}
+
+.text-muted,
+small,
+.form-text {
+    color: var(--text-muted) !important;
+}
+
+/* Buttons */
+.btn {
+    border-radius: var(--radius-sm);
+    font-weight: 700;
+    transition: all 0.2s ease;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+    border-color: #1d4ed8;
+    box-shadow: 0 8px 18px rgba(37, 99, 235, 0.25);
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+    background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%);
+    border-color: #1e40af;
+    transform: translateY(-1px);
+}
+
+.btn-outline-primary {
+    border-color: #bfdbfe;
+    color: var(--primary);
+}
+
+.btn-outline-primary:hover {
+    background-color: var(--primary-soft);
+    border-color: #93c5fd;
+    color: #1e40af;
+}
+
+/* Forms */
+.form-control,
+.form-select {
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    background-color: #fff;
+    color: var(--text-main);
+    min-height: 44px;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: #93c5fd;
+    box-shadow: 0 0 0 0.2rem rgba(37, 99, 235, 0.15);
+}
+
+/* Tables (Bootstrap + DataTables baseline) */
+.table {
+    --bs-table-bg: transparent;
+    --bs-table-hover-bg: #f8fafc;
+    --bs-table-striped-bg: #f8fafc;
+    color: var(--text-main);
+    border-color: var(--border-color);
+}
+
+.table thead th {
+    background: #f8fafc;
+    color: #334155;
+    font-weight: 800;
+    border-bottom: 1px solid var(--border-color);
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+}
+
+.table tbody td {
+    border-color: var(--border-color);
+    vertical-align: middle;
+}
+
+/* DataTables */
+div.dataTables_wrapper div.dataTables_filter input,
+div.dataTables_wrapper div.dataTables_length select {
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    min-height: 40px;
+    padding: 0.375rem 0.75rem;
+    background-color: #fff;
+    color: var(--text-main);
+}
+
+div.dataTables_wrapper div.dataTables_filter input:focus,
+div.dataTables_wrapper div.dataTables_length select:focus {
+    border-color: #93c5fd;
+    box-shadow: 0 0 0 0.2rem rgba(37, 99, 235, 0.15);
+    outline: 0;
+}
+
+.dataTables_wrapper .dataTables_paginate .paginate_button {
+    border: 1px solid transparent !important;
+    border-radius: 8px !important;
+    color: var(--text-muted) !important;
+    padding: 0.35rem 0.7rem !important;
+    margin: 0 2px !important;
+}
+
+.dataTables_wrapper .dataTables_paginate .paginate_button.current,
+.dataTables_wrapper .dataTables_paginate .paginate_button.current:hover {
+    background: var(--primary-soft) !important;
+    border-color: #bfdbfe !important;
+    color: #1e40af !important;
+}
+
+.dataTables_wrapper .dataTables_paginate .paginate_button:hover {
+    background: #eef2ff !important;
+    border-color: #c7d2fe !important;
+    color: #1e3a8a !important;
+}
+
+.dataTables_info {
+    color: var(--text-muted) !important;
+    font-size: 0.875rem;
+}
+
+/* Graph containers (Chart.js / ApexCharts / generic) */
+.chart-card,
+.graph-card {
+    background: var(--surface);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-soft);
+    padding: 1rem 1.25rem;
+}
+
+.chart-title,
+.graph-title {
+    font-weight: 800;
+    color: var(--text-main);
+    margin-bottom: 0.5rem;
+}
+
+.chart-subtitle,
+.graph-subtitle {
+    color: var(--text-muted);
+    font-size: 0.875rem;
+    margin-bottom: 1rem;
+}
+
+canvas {
+    image-rendering: -webkit-optimize-contrast;
+}
+
+/* Utility accents */
+.badge {
+    border-radius: 999px;
+    font-weight: 700;
+    padding: 0.45em 0.7em;
 }
