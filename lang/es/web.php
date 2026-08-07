@@ -35,6 +35,7 @@ return [
             'population' => 'Población: :population',
             'female_population' => 'Población femenina: :female_population',
             'male_population' => 'Población masculina: :male_population',
+            'population_chart' => 'Gráfica de población por género',
         ],
     ],
     
