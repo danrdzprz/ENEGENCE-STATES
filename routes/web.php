@@ -8,4 +8,7 @@ Route::get('/', function () {
     return view('welcome');
 });
 
+// GET /states
 Route::get('states', [StateController::class, 'index'])->name('api.states.index');
+// GET /states/{id}
+Route::get('states/{id}', [StateController::class, 'show'])->name('api.states.show');

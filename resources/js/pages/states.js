@@ -1,18 +1,35 @@
 
-console.log('states.js loaded');
 $(document).ready(function () {
 
-    
-    //edit options
     new DataTable('#states-table', {
         processing: true,
         serverSide: true,
-        ajax: 'api/states',
-        // ajax: {
-        //     url: 'api/states',
-        //     type: 'GET',
-        //     dataType: 'json',
-        // },
+        ajax: {
+            url: '/api/states',
+            type: 'GET',
+            dataType: 'json',
+        },
+        columnDefs: [
+            {
+                targets: 2,
+                render: function (data, type, row) {
+                    if (type === 'display') {
+                        return '<a href="/states/' + row.cvegeo + '">' + data + '</a>';
+                    }
+                    return data;
+                }
+            },
+            {
+                targets: 3,
+                render: function (data, type, row) {
+                    if (type === 'display') {
+                        return data.toLocaleString();
+                    }
+                    return data;
+                }
+            }
+
+        ],
         columns: [
             { data: 'cvegeo', name: 'cvegeo' },
             { data: 'cve_ent', name: 'cve_ent' },

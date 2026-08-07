@@ -4,8 +4,16 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 
+use Src\Contexts\State\Application\Services\GetStateByCveentService;
+
 class StateController extends Controller
 {
+    public function __construct(
+        private readonly GetStateByCveentService $getStateByCveentService,
+    )
+    {
+       
+    }
     /**
      * Display a listing of the resource.
      */
@@ -14,51 +22,15 @@ class StateController extends Controller
         return view('pages.states.index');
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
-    {
-        //
-    }
-
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function store(Request $request)
-    {
-        //
-    }
 
     /**
      * Display the specified resource.
      */
     public function show(string $id)
     {
-        //
-    }
+        $state = $this->getStateByCveentService->execute($id);
 
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(string $id)
-    {
-        //
+        return view('pages.states.show', compact('state') );
     }
-
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, string $id)
-    {
-        //
-    }
-
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(string $id)
-    {
-        //
-    }
+    
 }
