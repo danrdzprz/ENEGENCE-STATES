@@ -33,10 +33,7 @@
                                     <p class="me-2"><strong>{{ __('web.states.show.state_code') }}</strong></p>
                                     <p class="text-body-secondary">{{ $state->cve_ent ?? '' }}</p>
                                 </div>
-                                <div class="d-flex flex-row">
-                                    <p class="me-2"><strong>{{ __('web.states.show.state_name') }}</strong></p>
-                                    <p class="text-body-secondary">{{ $state->nomgeo ?? '' }}</p>
-                                </div>
+                                
                                 <div class="d-flex flex-row">
                                     <p class="me-2"><strong>{{ __('web.states.show.population') }}</strong></p>
                                     <p class="text-body-secondary">{{ number_format($state->pob_total ?? 0) }}</p>
@@ -56,7 +53,7 @@
                         </div>
                       
                     </div>
-                    <div class="col d-flex flex-column position-static">
+                    <div class="col-md-3 d-flex flex-column position-static">
                         <h4>{{ __('web.states.show.population_chart') }}</h4>
                         <canvas id="populationChart" width="100" height="100"></canvas>
                     </div>
@@ -69,7 +66,7 @@
             <div class="container">
                 <div class="card">
                     <div class="card-body">
-                        <table id="cities-table" class="table table-striped table-bordered" style="width:100%">
+                        <table id="cities-table" class="table table-striped table-bordered table-bordered dt-responsive nowrap" style="width:100%">
                             <thead>
                                 <tr>
                                     <th>{{ __('web.states.show.table_headers.geo_key') }}</th>

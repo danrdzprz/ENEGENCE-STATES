@@ -25,7 +25,7 @@ return [
             'description' => 'Listado de estados',
             'sync_button' => 'Sincronizar estados',
             'table_headers' => [
-                'geo_key' => 'Clave geoestadística',
+                'geo_key' => 'Clave Geoestadística',
                 'agee_key' => 'Clave del AGEE',
                 'name' => 'Nombre del estado',
                 'total_population' => 'Población total del estado',
@@ -43,7 +43,7 @@ return [
             'male_population' => 'Población masculina:',
             'population_chart' => 'Población por género',
             'table_headers' => [
-                'geo_key' => 'Clave de Entidad',
+                'geo_key' => 'Clave Geoestadística',
                 'agee_key' => 'Clave de Municipio',
                 'name' => 'Nombre ',
                 'total_population' => 'Población',

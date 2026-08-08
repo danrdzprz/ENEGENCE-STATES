@@ -14,7 +14,7 @@
                     <div class="card-body">
 
                         <!-- Standard HTML table layout shell -->
-                        <table id="states-table" class="table table-striped table-bordered" style="width:100%">
+                        <table id="states-table" class="table table-striped table-bordered table-bordered dt-responsive nowrap" style="width:100%">
                             <thead>
                                 <tr>
                                     <th>{{ __('web.states.index.table_headers.geo_key') }}</th>

@@ -6,6 +6,8 @@ $(document).ready(function () {
     const statesTable = new DataTable('#states-table', {
         processing: true,
         serverSide: true,
+        responsive: true,
+        scrollX: true,
         language: languageEs,
         ajax: {
             url: '/api/states',
@@ -74,8 +76,8 @@ $(document).ready(function () {
             );
         },
         columns: [
-            { data: 'cvegeo', name: 'cvegeo' },
-            { data: 'cve_ent', name: 'cve_ent' },
+            { data: 'cvegeo', name: 'cvegeo', width: '5%' },
+            { data: 'cve_ent', name: 'cve_ent', width: '5%' },
             { data: 'nomgeo', name: 'nomgeo' },
             { data: 'pob_total', name: 'pob_total' }
         ]

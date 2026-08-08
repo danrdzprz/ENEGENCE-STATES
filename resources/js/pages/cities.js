@@ -47,6 +47,8 @@ $(document).ready(function () {
     //table for cities in the state
     new DataTable('#cities-table', {
         language: languageEs,
+        responsive: true,
+        scrollX: true,
         ajax: {
             url: '/api/states/' + window.Laravel.state.cve_ent + '/cities',
             dataSrc: 'datos',
@@ -103,8 +105,8 @@ $(document).ready(function () {
             );
         },
         columns: [
-            { data: 'cve_ent', name: 'cveEnt' },
-            { data: 'cve_mun', name: 'cveMun' },
+            { data: 'cvegeo', name: 'cveGeo', width: '5%' },
+            { data: 'cve_mun', name: 'cveMun', width: '5%' },
             { data: 'nomgeo', name: 'nomgeo' },
             { data: 'pob_total', name: 'pobTotal' }
         ]
