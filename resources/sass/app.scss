@@ -1,5 +1,5 @@
 // Fonts
-@import url('https://fonts.bunny.net/css?family=Nunito');
+@import url('https://fonts.bunny.net/css?family=inter:400,500,600,700,800');
 
 // Variables
 @import 'variables';
@@ -10,159 +10,106 @@
 // dataTables
 @import 'datatables.net-bs5/css/dataTables.bootstrap5.css';
 
+.custom-links > a {
+  color: rgb(0, 0, 0);
+  text-decoration: none;
+  padding-bottom: 3px;
+  background:
+  linear-gradient(to right, rgb(0 0 0), rgb(2 2 7)), 
+  linear-gradient(to right, rgb(255 223 48), rgb(255 223 48), rgb(255 223 48));
+  background-size: 100% 3px, 0 3px;
+  background-position: 100% 100%, 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 400ms;
+}
+
+.custom-links > a:hover {
+  background-size: 0 3px, 100% 3px;
+}
+
 /* Visual cue indicating hover functionality */
 .popover-metric-cell {
     cursor: pointer;
-    text-decoration: underline dotted #0d6efd;
-    font-weight: 500;
+    text-decoration: underline dotted #4f46e5;
+    font-weight: 600;
 }
 
 /* Custom min-width for the popover to prevent text cramping */
 .custom-popover {
-    --bs-popover-max-width: 280px;
+    --bs-popover-max-width: 300px;
+    --bs-popover-border-color: #e5e7eb;
+    --bs-popover-header-bg: #f8fafc;
+    --bs-popover-body-color: #0f172a;
 }
 
 /* ================================
-   Modern Tech / Corporate Minimalist
+   Framer-like Modern Minimal
    ================================ */
 
 :root {
-    --app-bg: #f5f7fb;
     --surface: #ffffff;
     --surface-soft: #f8fafc;
+    --surface-elevated: #ffffff;
     --text-main: #0f172a;
     --text-muted: #64748b;
-    --border-color: #e2e8f0;
-    --primary: #2563eb;
-    --primary-soft: #dbeafe;
-    --success: #16a34a;
-    --warning: #d97706;
-    --danger: #dc2626;
-    --shadow-soft: 0 10px 30px rgba(15, 23, 42, 0.06);
+    --border-color: #e5e7eb;
+
+    /* Variantes Fuertes (Strong) */
+    --primary: #0E4395;
+    --secondary: #5F6E85;
+    --success: #0F6E4D;
+    --info: #007A99;
+    --warning: #A36A00;
+    --danger: #B82C2C;
+    --light: #F4F2E9;
+    --dark: #0A1C36;
+
+    /* Variantes Suaves (Soft) */
+    --primary-soft: #E7EDF5;
+    --secondary-soft: #EFF1F4;
+    --success-soft: #E7F1EC;
+    --info-soft: #E6F5F8;
+    --warning-soft: #FAF3E6;
+    --danger-soft: #FCEAEA;
+    --light-soft: #FAF9F5;
+    --dark-soft: #E7E9EC;
+
+    --shadow-soft: 0 8px 24px rgba(2, 6, 23, 0.06);
+    --shadow-elevated: 0 18px 50px rgba(2, 6, 23, 0.1);
+
     --radius-sm: 10px;
     --radius-md: 14px;
     --radius-lg: 18px;
 }
 
-html,
-body {
-    background-color: var(--app-bg);
-    color: var(--text-main);
-    font-family: 'Nunito', system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-    letter-spacing: 0.01em;
-}
-
-/* Layout surfaces */
-.container,
-.container-fluid {
-    position: relative;
-}
-
-.card,
-.modal-content,
-.dropdown-menu {
-    border: 1px solid var(--border-color);
-    border-radius: var(--radius-md);
-    box-shadow: var(--shadow-soft);
-    background: var(--surface);
-}
-
-.card-header,
-.modal-header {
-    background: var(--surface);
-    border-bottom: 1px solid var(--border-color);
-    color: var(--text-main);
-    font-weight: 700;
-}
-
-.card-footer,
-.modal-footer {
-    background: var(--surface);
-    border-top: 1px solid var(--border-color);
-}
-
-/* Navigation */
-.navbar {
-    border-bottom: 1px solid var(--border-color);
-    background: rgba(255, 255, 255, 0.9) !important;
-    backdrop-filter: blur(10px);
-}
-
-.navbar .navbar-brand,
-.navbar .nav-link {
-    color: var(--text-main) !important;
-    font-weight: 600;
-}
-
-.navbar .nav-link.active,
-.navbar .nav-link:hover {
-    color: var(--primary) !important;
-}
 
 /* Typography */
 h1, h2, h3, h4, h5, h6 {
     color: var(--text-main);
     font-weight: 800;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.03em;
 }
 
-.text-muted,
-small,
-.form-text {
-    color: var(--text-muted) !important;
-}
 
 /* Buttons */
 .btn {
-    border-radius: var(--radius-sm);
-    font-weight: 700;
-    transition: all 0.2s ease;
+    border-radius: var(--radius-lg);
+    font-weight: 600;
 }
 
-.btn-primary {
-    background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
-    border-color: #1d4ed8;
-    box-shadow: 0 8px 18px rgba(37, 99, 235, 0.25);
-}
-
-.btn-primary:hover,
-.btn-primary:focus {
-    background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%);
-    border-color: #1e40af;
-    transform: translateY(-1px);
-}
-
-.btn-outline-primary {
-    border-color: #bfdbfe;
-    color: var(--primary);
-}
-
-.btn-outline-primary:hover {
-    background-color: var(--primary-soft);
-    border-color: #93c5fd;
-    color: #1e40af;
-}
-
-/* Forms */
-.form-control,
-.form-select {
+/* Cards */
+.card {
+    background-color: var(--surface);
     border: 1px solid var(--border-color);
-    border-radius: var(--radius-sm);
-    background-color: #fff;
-    color: var(--text-main);
-    min-height: 44px;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-soft);
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
 }
 
-.form-control:focus,
-.form-select:focus {
-    border-color: #93c5fd;
-    box-shadow: 0 0 0 0.2rem rgba(37, 99, 235, 0.15);
-}
-
-/* Tables (Bootstrap + DataTables baseline) */
+/* Tables */
 .table {
     --bs-table-bg: transparent;
-    --bs-table-hover-bg: #f8fafc;
+    --bs-table-hover-bg: #f8faff;
     --bs-table-striped-bg: #f8fafc;
     color: var(--text-main);
     border-color: var(--border-color);
@@ -170,94 +117,84 @@ small,
 
 .table thead th {
     background: #f8fafc;
-    color: #334155;
-    font-weight: 800;
+    color: #475569;
+    font-weight: 700;
     border-bottom: 1px solid var(--border-color);
     text-transform: uppercase;
-    font-size: 0.75rem;
-    letter-spacing: 0.04em;
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
 }
 
-.table tbody td {
-    border-color: var(--border-color);
-    vertical-align: middle;
+.table tbody tr {
+    transition: background-color 0.2s ease;
+}
+
+.table tbody tr:hover {
+    background-color: #f8faff;
 }
 
 /* DataTables */
-div.dataTables_wrapper div.dataTables_filter input,
-div.dataTables_wrapper div.dataTables_length select {
-    border: 1px solid var(--border-color);
-    border-radius: var(--radius-sm);
-    min-height: 40px;
-    padding: 0.375rem 0.75rem;
-    background-color: #fff;
-    color: var(--text-main);
-}
+.dataTables_wrapper {
+    .dataTables_length,
+    .dataTables_filter,
+    .dataTables_info,
+    .dataTables_paginate {
+        margin-top: 0.35rem;
+        margin-bottom: 0.35rem;
+    }
 
-div.dataTables_wrapper div.dataTables_filter input:focus,
-div.dataTables_wrapper div.dataTables_length select:focus {
-    border-color: #93c5fd;
-    box-shadow: 0 0 0 0.2rem rgba(37, 99, 235, 0.15);
-    outline: 0;
-}
+    .dataTables_filter label,
+    .dataTables_length label {
+        color: var(--text-muted);
+        font-weight: 600;
+        font-size: 0.85rem;
+    }
 
-.dataTables_wrapper .dataTables_paginate .paginate_button {
-    border: 1px solid transparent !important;
-    border-radius: 8px !important;
-    color: var(--text-muted) !important;
-    padding: 0.35rem 0.7rem !important;
-    margin: 0 2px !important;
-}
+    .dataTables_filter input,
+    .dataTables_length select {
+        border: 1px solid var(--border-color);
+        border-radius: var(--radius-sm);
+        min-height: 40px;
+        padding: 0.4rem 0.75rem;
+        background-color: #fff;
+        color: var(--text-main);
+        margin-left: 0.35rem;
+        transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
 
-.dataTables_wrapper .dataTables_paginate .paginate_button.current,
-.dataTables_wrapper .dataTables_paginate .paginate_button.current:hover {
-    background: var(--primary-soft) !important;
-    border-color: #bfdbfe !important;
-    color: #1e40af !important;
-}
+    .dataTables_filter input:focus,
+    .dataTables_length select:focus {
+        border-color: #a5b4fc;
+        box-shadow: 0 0 0 0.2rem rgba(79, 70, 229, 0.14);
+        outline: 0;
+    }
 
-.dataTables_wrapper .dataTables_paginate .paginate_button:hover {
-    background: #eef2ff !important;
-    border-color: #c7d2fe !important;
-    color: #1e3a8a !important;
-}
+    .dataTables_info {
+        color: var(--text-muted) !important;
+        font-size: 0.875rem;
+    }
 
-.dataTables_info {
-    color: var(--text-muted) !important;
-    font-size: 0.875rem;
-}
+    .dataTables_paginate .paginate_button {
+        border: 1px solid transparent !important;
+        border-radius: 999px !important;
+        color: var(--text-muted) !important;
+        background: transparent !important;
+        padding: 0.35rem 0.75rem !important;
+        margin: 0 2px !important;
+        transition: all 0.2s ease;
+    }
 
-/* Graph containers (Chart.js / ApexCharts / generic) */
-.chart-card,
-.graph-card {
-    background: var(--surface);
-    border: 1px solid var(--border-color);
-    border-radius: var(--radius-lg);
-    box-shadow: var(--shadow-soft);
-    padding: 1rem 1.25rem;
-}
+    .dataTables_paginate .paginate_button:hover {
+        background: #eef2ff !important;
+        border-color: #c7d2fe !important;
+        color: #312e81 !important;
+    }
 
-.chart-title,
-.graph-title {
-    font-weight: 800;
-    color: var(--text-main);
-    margin-bottom: 0.5rem;
-}
-
-.chart-subtitle,
-.graph-subtitle {
-    color: var(--text-muted);
-    font-size: 0.875rem;
-    margin-bottom: 1rem;
-}
-
-canvas {
-    image-rendering: -webkit-optimize-contrast;
-}
-
-/* Utility accents */
-.badge {
-    border-radius: 999px;
-    font-weight: 700;
-    padding: 0.45em 0.7em;
+    .dataTables_paginate .paginate_button.current,
+    .dataTables_paginate .paginate_button.current:hover {
+        background: var(--primary-soft) !important;
+        border-color: #c7d2fe !important;
+        color: var(--primary-strong) !important;
+        font-weight: 700;
+    }
 }

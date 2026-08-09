@@ -5,7 +5,7 @@
 
         <div class="row">
             <div class="d-flex justify-content-between align-items-center mb-1">
-                <p class="h1">{{ __('web.states.index.title') }}</p>
+                <p class="h1 text-primary text-uppercase">{{ __('web.states.index.title') }}</p>
                 <button type="button" class="btn btn-primary" id="sync-states-button">{{ __('web.states.index.sync_button') }}</button>
             </div>
 

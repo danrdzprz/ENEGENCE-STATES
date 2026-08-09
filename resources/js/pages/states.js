@@ -24,7 +24,7 @@ $(document).ready(function () {
                 targets: 2,
                 render: function (data, type, row) {
                     if (type === 'display') {
-                        return '<a href="/states/' + row.cvegeo + '">' + data + '</a>';
+                        return '<div class="custom-links"><a href="/states/' + row.cvegeo + '">' + data + '</a></div>';
                     }
                     return data;
                 }

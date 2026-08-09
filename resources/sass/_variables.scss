@@ -2,6 +2,32 @@
 $body-bg: #f8fafc;
 
 // Typography
-$font-family-sans-serif: 'Nunito', sans-serif;
+$font-family-sans-serif: 'Satoshi', sans-serif;
 $font-size-base: 0.9rem;
 $line-height-base: 1.6;
+
+// Custom variables mapping Constantine palette
+$body-bg: #F4F2E9;
+$body-color: #0E4395;
+
+// Main theme colors mapping
+$primary: #0E4395;
+$secondary: #5F6E85;
+$success: #0F6E4D;
+$info: #007A99;
+$warning: #A36A00;
+$danger: #B82C2C;
+$light: #F4F2E9;
+$dark: #0A1C36;
+
+// Custom text or background utilities generation mapping (Soft variants)
+$theme-colors-subtle: (
+  "primary": #E7EDF5,
+  "secondary": #EFF1F4,
+  "success": #E7F1EC,
+  "info": #E6F5F8,
+  "warning": #FAF3E6,
+  "danger": #FCEAEA,
+  "light": #FAF9F5,
+  "dark": #E7E9EC
+);

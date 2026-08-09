@@ -6,13 +6,13 @@
         <div class="row mb-2">
             <div class="col-md-12">
 
-                <a href="{{ route('web.states.index') }}" class="btn btn-outline-primary mb-3">
+                <a href="{{ route('web.states.index') }}" class="link-offset-2 link-underline link-underline-opacity-0">
                     <i class="bi bi-arrow-left"></i> {{ __('web.common.back') }}
                 </a>
 
 
-                <div class="col d-flex mt-3 flex-column position-static">
-                    <p class="h1">{{ $state->nomgeo ?? '' }}</p>
+                <div class="col d-flex flex-column position-static mt-2">
+                    <p class="h1 text-primary text-uppercase">{{ $state->nomgeo ?? '' }}</p>
                 </div>
 
             </div>
