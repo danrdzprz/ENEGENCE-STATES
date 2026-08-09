@@ -1,0 +1,201 @@
+// Fonts
+@import url('https://fonts.bunny.net/css?family=inter:400,500,600,700,800');
+
+// Variables
+@import 'variables';
+
+/* Bootstrap */
+@import 'bootstrap/scss/bootstrap';
+
+// dataTables
+@import 'datatables.net-bs5/css/dataTables.bootstrap5.css';
+
+
+
+/* ================================
+   Framer-like Modern Minimal
+   ================================ */
+
+:root {
+    --surface: #ffffff;
+    --surface-soft: #f8fafc;
+    --surface-elevated: #ffffff;
+    --text-main: #0f172a;
+    --text-muted: #64748b;
+    --border-color: #0E4395;
+
+    /* Variantes Fuertes (Strong) */
+    --primary: #0E4395;
+    --secondary: #5F6E85;
+    --success: #0F6E4D;
+    --info: #007A99;
+    --warning: #A36A00;
+    --danger: #B82C2C;
+    --light: #F4F2E9;
+    --dark: #0A1C36;
+
+    /* Variantes Suaves (Soft) */
+    --primary-soft: #E7EDF5;
+    --secondary-soft: #EFF1F4;
+    --success-soft: #E7F1EC;
+    --info-soft: #E6F5F8;
+    --warning-soft: #FAF3E6;
+    --danger-soft: #FCEAEA;
+    --light-soft: #FAF9F5;
+    --dark-soft: #E7E9EC;
+
+    --shadow-soft: 0 8px 24px rgba(2, 6, 23, 0.06);
+    --shadow-elevated: 0 18px 50px rgba(2, 6, 23, 0.1);
+
+    --radius-sm: 10px;
+    --radius-md: 14px;
+    --radius-lg: 18px;
+}
+
+.custom-links > a {
+  color: rgb(0, 0, 0);
+  text-decoration: none;
+  padding-bottom: 3px;
+  background:
+  linear-gradient(to right, rgb(0 0 0), rgb(2 2 7)), 
+  linear-gradient(to right, rgb(255 223 48), rgb(255 223 48), rgb(255 223 48));
+  background-size: 100% 3px, 0 3px;
+  background-position: 100% 100%, 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 400ms;
+}
+
+.custom-links > a:hover {
+  background-size: 0 3px, 100% 3px;
+}
+
+/* Visual cue indicating hover functionality */
+.popover-metric-cell {
+    cursor: pointer;
+    text-decoration: underline dotted #4f46e5;
+    font-weight: 600;
+}
+
+/* Custom min-width for the popover to prevent text cramping */
+.custom-popover {
+    --bs-popover-max-width: 300px;
+    --bs-popover-border-color: #e5e7eb;
+    --bs-popover-header-bg: #f8fafc;
+    --bs-popover-body-color: #0f172a;
+    background-color: #ffffff;
+}
+
+
+/* Typography */
+h1, h2, h3, h4, h5, h6 {
+    color: var(--text-main);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+}
+
+
+/* Buttons */
+.btn {
+    border-radius: var(--radius-lg);
+    font-weight: 600;
+}
+
+/* Cards */
+.card {
+    background-color: var(--surface);
+    border: 2px solid var(--border-color) !important;
+    border-radius: 0 !important;
+}
+
+/* Tables */
+.table {
+    --bs-table-bg: transparent;
+    --bs-table-hover-bg: #f8faff;
+    --bs-table-striped-bg: #f8fafc;
+    color: var(--text-main);
+    border-color: var(--border-color);
+}
+
+.table thead th {
+    background: #f8fafc;
+    color: #475569;
+    font-weight: 700;
+    border-bottom: 1px solid var(--border-color);
+    text-transform: uppercase;
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+}
+
+.table tbody tr {
+    transition: background-color 0.2s ease;
+}
+
+.table tbody tr:hover {
+    background-color: #f8faff;
+}
+
+/* DataTables */
+.dataTables_wrapper {
+    .dataTables_length,
+    .dataTables_filter,
+    .dataTables_info,
+    .dataTables_paginate {
+        margin-top: 0.35rem;
+        margin-bottom: 0.35rem;
+    }
+
+    .dataTables_filter label,
+    .dataTables_length label {
+        color: var(--text-muted);
+        font-weight: 600;
+        font-size: 0.85rem;
+    }
+
+    .dataTables_filter input,
+    .dataTables_length select {
+        border: 1px solid var(--border-color);
+        border-radius: var(--radius-sm);
+        min-height: 40px;
+        padding: 0.4rem 0.75rem;
+        background-color: #fff;
+        color: var(--text-main);
+        margin-left: 0.35rem;
+        transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .dataTables_filter input:focus,
+    .dataTables_length select:focus {
+        border-color: #a5b4fc;
+        box-shadow: 0 0 0 0.2rem rgba(79, 70, 229, 0.14);
+        outline: 0;
+    }
+
+    .dataTables_info {
+        color: var(--text-muted) !important;
+        font-size: 0.875rem;
+    }
+
+    .dataTables_paginate .paginate_button {
+        border: 1px solid transparent !important;
+        border-radius: 999px !important;
+        color: var(--text-muted) !important;
+        background: transparent !important;
+        padding: 0.35rem 0.75rem !important;
+        margin: 0 2px !important;
+        transition: all 0.2s ease;
+    }
+
+    .dataTables_paginate .paginate_button:hover {
+        background: #eef2ff !important;
+        border-color: #c7d2fe !important;
+        color: #312e81 !important;
+    }
+
+    .dataTables_paginate .paginate_button.current,
+    .dataTables_paginate .paginate_button.current:hover {
+        background: var(--primary-soft) !important;
+        border-color: #c7d2fe !important;
+        color: var(--primary-strong) !important;
+        font-weight: 700;
+    }
+}
