@@ -10,37 +10,7 @@
 // dataTables
 @import 'datatables.net-bs5/css/dataTables.bootstrap5.css';
 
-.custom-links > a {
-  color: rgb(0, 0, 0);
-  text-decoration: none;
-  padding-bottom: 3px;
-  background:
-  linear-gradient(to right, rgb(0 0 0), rgb(2 2 7)), 
-  linear-gradient(to right, rgb(255 223 48), rgb(255 223 48), rgb(255 223 48));
-  background-size: 100% 3px, 0 3px;
-  background-position: 100% 100%, 0 100%;
-  background-repeat: no-repeat;
-  transition: background-size 400ms;
-}
 
-.custom-links > a:hover {
-  background-size: 0 3px, 100% 3px;
-}
-
-/* Visual cue indicating hover functionality */
-.popover-metric-cell {
-    cursor: pointer;
-    text-decoration: underline dotted #4f46e5;
-    font-weight: 600;
-}
-
-/* Custom min-width for the popover to prevent text cramping */
-.custom-popover {
-    --bs-popover-max-width: 300px;
-    --bs-popover-border-color: #e5e7eb;
-    --bs-popover-header-bg: #f8fafc;
-    --bs-popover-body-color: #0f172a;
-}
 
 /* ================================
    Framer-like Modern Minimal
@@ -80,6 +50,39 @@
     --radius-sm: 10px;
     --radius-md: 14px;
     --radius-lg: 18px;
+}
+
+.custom-links > a {
+  color: rgb(0, 0, 0);
+  text-decoration: none;
+  padding-bottom: 3px;
+  background:
+  linear-gradient(to right, rgb(0 0 0), rgb(2 2 7)), 
+  linear-gradient(to right, rgb(255 223 48), rgb(255 223 48), rgb(255 223 48));
+  background-size: 100% 3px, 0 3px;
+  background-position: 100% 100%, 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 400ms;
+}
+
+.custom-links > a:hover {
+  background-size: 0 3px, 100% 3px;
+}
+
+/* Visual cue indicating hover functionality */
+.popover-metric-cell {
+    cursor: pointer;
+    text-decoration: underline dotted #4f46e5;
+    font-weight: 600;
+}
+
+/* Custom min-width for the popover to prevent text cramping */
+.custom-popover {
+    --bs-popover-max-width: 300px;
+    --bs-popover-border-color: #e5e7eb;
+    --bs-popover-header-bg: #f8fafc;
+    --bs-popover-body-color: #0f172a;
+    background-color: #ffffff;
 }
 
 
