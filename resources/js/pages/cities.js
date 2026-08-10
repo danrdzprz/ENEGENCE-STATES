@@ -60,7 +60,7 @@ $(document).ready(function () {
         },
         columnDefs: [
             {
-                targets: 3,
+                targets: 2,
                 className: 'popover-metric-cell',
                 render: function (data, type, row) {
                     if (type === 'display') {
@@ -105,7 +105,6 @@ $(document).ready(function () {
             );
         },
         columns: [
-            { data: 'cvegeo', name: 'cveGeo', width: '5%' },
             { data: 'cve_mun', name: 'cveMun', width: '5%' },
             { data: 'nomgeo', name: 'nomgeo' },
             { data: 'pob_total', name: 'pobTotal' }

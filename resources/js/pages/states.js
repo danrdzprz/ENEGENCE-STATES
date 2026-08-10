@@ -21,7 +21,7 @@ $(document).ready(function () {
         },
         columnDefs: [
             {
-                targets: 2,
+                targets: 1,
                 render: function (data, type, row) {
                     if (type === 'display') {
                         return '<div class="custom-links"><a href="/states/' + row.cvegeo + '">' + data + '</a></div>';
@@ -30,7 +30,7 @@ $(document).ready(function () {
                 }
             },
             {
-                targets: 3,
+                targets: 2,
                 className: 'popover-metric-cell',
                 render: function (data, type, row) {
                     if (type === 'display') {
@@ -76,7 +76,6 @@ $(document).ready(function () {
             );
         },
         columns: [
-            { data: 'cvegeo', name: 'cvegeo', width: '5%' },
             { data: 'cve_ent', name: 'cve_ent', width: '5%' },
             { data: 'nomgeo', name: 'nomgeo' },
             { data: 'pob_total', name: 'pob_total' }
