@@ -27,7 +27,7 @@ return [
             'table_headers' => [
                 'key' => 'Clave',
                 'name' => 'Nombre del estado',
-                'total_population' => 'Población total del estado',
+                'total_population' => 'Población total',
             ],
         ],
         'show' => [
@@ -44,7 +44,7 @@ return [
             'table_headers' => [
                 'key' => 'Clave',
                 'name' => 'Nombre ',
-                'total_population' => 'Población',
+                'total_population' => 'Población total',
             ],
         ],
     ],
