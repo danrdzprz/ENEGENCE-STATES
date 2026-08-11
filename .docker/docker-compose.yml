@@ -7,8 +7,8 @@ services:
         - PHP_TIME_ZONE=${ENV_TIME_ZONE}
       context: ./containers/php
       dockerfile: Dockerfile
-    image: engence-states
-    container_name: engence-states-app
+    image: enegence-states
+    container_name: enegence-states-app
     restart: unless-stopped
     working_dir: /var/www/
     environment:
@@ -24,13 +24,13 @@ services:
       - ../:/var/www
       - ./containers/php/config/default.ini:/usr/local/etc/php/conf.d/php.ini
     networks:
-      - engence-states
+      - enegence-states
     ports:
       - 9000:9000
 
   db:
     image: mysql:latest
-    container_name: engence-states-db
+    container_name: enegence-states-db
     restart: unless-stopped
     ports:
       - 3306:3306
@@ -42,14 +42,14 @@ services:
       SERVICE_TAGS: dev
       SERVICE_NAME: mysql
     volumes:
-     - engence-states-db-volume:/var/lib/mysql
+     - enegence-states-db-volume:/var/lib/mysql
      - ./containers/mysql:/docker-entrypoint-initdb.d
     networks:
-      - engence-states
+      - enegence-states
 
   nginx:
     image: nginx:alpine
-    container_name: engence-states-nginx
+    container_name: enegence-states-nginx
     working_dir: /var/www
     restart: unless-stopped
     environment:
@@ -67,11 +67,11 @@ services:
       - ./containers/nginx/conf:/etc/nginx/conf.d/
       - ./containers/nginx/log:/var/log/nginx
     networks:
-      - engence-states
+      - enegence-states
     depends_on:
       - app
 networks:
-  engence-states:
+  enegence-states:
     driver: bridge
 volumes:
-  engence-states-db-volume:
+  enegence-states-db-volume:
