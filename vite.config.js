@@ -7,16 +7,18 @@ export default defineConfig({
             input: [
                 'resources/sass/app.scss',
                 'resources/js/app.js',
+                'resources/js/pages/states.js',
+                'resources/js/pages/cities.js',
             ],
             refresh: true,
         }),
     ],
-    server: {
-        cors: {
-            origin: '*', // Allows asset sharing across all domains while testing
-        },
-        allowedHosts: ['.ngrok-free.app'], // Wildcard rules allowing any ngrok session
-    }
+    // server: {
+    //     cors: {
+    //         origin: '*', // Allows asset sharing across all domains while testing
+    //     },
+    //     allowedHosts: ['.ngrok-free.app'], // Wildcard rules allowing any ngrok session
+    // }
     // server: {
     //     cors: true, // Allows CORS requests from your ngrok tunnel
     //     host: '0.0.0.0', // Exposes Vite on your local network
