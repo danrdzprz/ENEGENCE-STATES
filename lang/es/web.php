@@ -23,7 +23,7 @@ return [
         'index' => [
             'title' => 'Estados',
             'description' => 'Listado de estados',
-            'sync_button' => 'Sincronizar estados',
+            'sync_button' => 'Actualizar desde INEGI',
             'table_headers' => [
                 'key' => 'Clave',
                 'name' => 'Nombre del estado',
@@ -46,6 +46,28 @@ return [
                 'name' => 'Nombre ',
                 'total_population' => 'Población total',
             ],
+        ],
+    ],
+    'errors' => [
+        '403' => [
+            'title' => 'Acceso denegado',
+            'description' => 'Lo sentimos, no tienes permiso para acceder a esta página.',
+        ],
+        '404' => [
+            'title' => 'Página no encontrada',
+            'description' => 'Lo sentimos, la página que buscas no existe.',
+        ],
+        '419' => [
+            'title' => 'Página expirada',
+            'description' => 'Lo sentimos, la página ha expirado.',
+        ],
+        '429' => [
+            'title' => 'Demasiadas solicitudes',
+            'description' => 'Lo sentimos, has realizado demasiadas solicitudes en un corto período de tiempo.',
+        ],
+        '500' => [
+            'title' => 'Error interno del servidor',
+            'description' => 'Lo sentimos, ha ocurrido un error interno del servidor.',
         ],
     ],
     
